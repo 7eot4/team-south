@@ -279,6 +279,50 @@ if ('IntersectionObserver' in window) {
 // Reveal script-dependent controls only after the application has initialized.
 document.documentElement.classList.remove('no-js');
 
+// Decorative background: muted playback, explicit pause and a poster in restricted modes.
+const heroVideo = $('#hero-video');
+const heroVideoToggle = $('#hero-video-toggle');
+let heroVideoVisible = true, heroVideoReady = false, heroVideoUnavailable = false;
+let heroVideoManuallyPaused = false, heroVideoManualPlayback = false;
+heroVideo.muted = true; heroVideo.defaultMuted = true; heroVideo.autoplay = false;
+function updateHeroVideoControl() {
+  heroVideoToggle.textContent = heroVideo.paused ? 'Uruchom film w tle' : 'Wstrzymaj film';
+}
+function updateHeroVideoPlayback() {
+  if (!heroVideoReady || heroVideoUnavailable) return;
+  const restricted = motionPreference.matches || navigator.connection?.saveData === true;
+  if (document.hidden || !heroVideoVisible || heroVideoManuallyPaused || (restricted && !heroVideoManualPlayback)) {
+    heroVideo.autoplay = false; heroVideo.pause(); updateHeroVideoControl(); return;
+  }
+  if (!heroVideo.getAttribute('src')) {
+    heroVideo.src = matchMedia('(max-width: 800px)').matches ? heroVideo.dataset.mobileSrc : heroVideo.dataset.src;
+  }
+  heroVideo.autoplay = true;
+  heroVideo.play().then(updateHeroVideoControl).catch(updateHeroVideoControl);
+}
+heroVideoToggle.addEventListener('click', () => {
+  if (heroVideo.paused) { heroVideoManuallyPaused = false; heroVideoManualPlayback = true; }
+  else { heroVideoManuallyPaused = true; heroVideoManualPlayback = false; }
+  updateHeroVideoPlayback();
+});
+heroVideo.addEventListener('play', updateHeroVideoControl);
+heroVideo.addEventListener('pause', updateHeroVideoControl);
+heroVideo.addEventListener('error', () => {
+  heroVideoUnavailable = true; heroVideo.autoplay = false; heroVideo.pause();
+  $('.hero').classList.add('hero-video-unavailable'); heroVideoToggle.hidden = true;
+});
+document.addEventListener('visibilitychange', updateHeroVideoPlayback);
+motionPreference.addEventListener('change', () => { heroVideoManualPlayback = false; updateHeroVideoPlayback(); });
+navigator.connection?.addEventListener?.('change', () => { heroVideoManualPlayback = false; updateHeroVideoPlayback(); });
+if ('IntersectionObserver' in window) {
+  const videoObserver = new IntersectionObserver(entries => {
+    heroVideoVisible = entries[0].isIntersecting;
+    updateHeroVideoPlayback();
+  }, { threshold: .05 });
+  videoObserver.observe($('.hero'));
+}
+requestAnimationFrame(() => requestAnimationFrame(() => { heroVideoReady = true; updateHeroVideoPlayback(); }));
+
 // Progressive enhancement: content is visible even if motion is unavailable or cancelled.
 if (!motionPreference.matches) {
   if ('IntersectionObserver' in window) {

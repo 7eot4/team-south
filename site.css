@@ -116,3 +116,20 @@ body:has(.estimate-controls:focus-within) .mobile-contact{display:none}
 
 .estimate-pending .estimate-layout{display:none}
 .estimate-pending>.script-fallback{display:block;font-size:12px}
+
+/* The original drone footage forms the entire opening background. */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:calc(100svh - 101px);padding:80px var(--gutter) 96px;background:#171717 url('assets/hero-drone-poster.webp') center/cover no-repeat;color:#fff}
+.hero-media{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.hero-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1)}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.6) 52%,rgba(0,0,0,.28));pointer-events:none}
+.hero-content{position:relative;width:100%;max-width:720px;padding-bottom:0}
+.hero .location-label{color:#ddd;font-size:11px;letter-spacing:1.8px}
+.hero-content>p:not(.location-label){color:#f2f2f2;font-size:16px;line-height:1.85}
+.hero .hero-audience{color:#e0e0e0!important;font-size:11px!important}
+.hero .actions{flex-direction:row;align-items:center;flex-wrap:wrap;gap:16px 24px;margin:28px 0}
+.hero .button{background:#fff;border-color:#fff;color:#231f20;font-size:12px;padding:14px 22px}
+.hero .button:hover{background:#e9e9e9}.hero .hero-phone{color:#fff;font-size:15px}
+.hero-video-toggle{position:absolute;right:var(--gutter);bottom:24px;min-height:40px;padding:9px 14px;border:1px solid #ffffff80;background:#0009;color:#fff;font-size:11px;z-index:2;transition:background .2s ease}
+.hero-video-toggle:hover{background:#000c}.hero-video-unavailable .hero-media{visibility:hidden}.no-js .hero-video-toggle{display:none}
+@media(max-width:800px){.hero{min-height:calc(100svh - 81px);padding-top:64px;padding-bottom:144px}.hero-video-toggle{bottom:calc(80px + env(safe-area-inset-bottom,0px))}.hero-media video{object-position:75% center}.hero-content{max-width:100%}.hero-content>p:not(.location-label){font-size:14px}.hero::before{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.57))}}
+@media(max-width:360px){.hero .button{padding:12px 16px}.hero .actions{gap:16px}.hero .hero-phone{font-size:13px}}

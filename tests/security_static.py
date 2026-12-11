@@ -13,6 +13,7 @@ doc=Document();doc.feed((DIST/'index.html').read_text(encoding='utf-8'))
 policy=next(a['content'] for t,a in doc.tags if t=='meta' and a.get('http-equiv','').lower()=='content-security-policy')
 assert all(rule in policy for rule in ["default-src 'none'", "connect-src 'none'", "form-action 'none'", "object-src 'none'", "base-uri 'none'"])
 assert 'unsafe-inline' not in policy and 'unsafe-eval' not in policy
+assert "media-src 'self'" in policy
 assert 'frame-ancestors' not in policy, 'frame-ancestors is not enforceable through meta'
 assert next(a['content'] for t,a in doc.tags if t=='meta' and a.get('name')=='referrer')=='no-referrer'
 script_integrities=[]
