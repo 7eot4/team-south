@@ -4,9 +4,32 @@ from html import escape
 import hashlib
 import json
 import base64
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).parent
+seo = json.loads((ROOT / 'seo.json').read_text(encoding='utf-8'))
+site_url = seo['url']
+assert site_url.startswith('https://') and site_url.endswith('/') and '?' not in site_url and '#' not in site_url
+site_origin = 'https://' + urlsplit(site_url).netloc
+business = seo['business']
+structured_data = json.dumps({
+    '@context': 'https://schema.org',
+    '@graph': [
+        {'@type': 'GeneralContractor', '@id': site_url + '#firma', 'name': business['name'],
+         'url': site_url, 'telephone': business['telephone'], 'email': business['email'],
+         'address': business['address'], 'sameAs': business['sameAs'],
+         'logo': site_url + 'assets/logo.png', 'image': site_url + 'assets/share.jpg',
+         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Usługi TEAM SOUTH',
+            'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': name,
+                'provider': {'@id': site_url + '#firma'}}} for name in business['services']]}},
+        {'@type': 'WebSite', '@id': site_url + '#website', 'url': site_url,
+         'name': business['name'], 'inLanguage': 'pl-PL', 'publisher': {'@id': site_url + '#firma'}},
+        {'@type': 'WebPage', '@id': site_url + '#webpage', 'url': site_url, 'name': seo['title'],
+         'description': seo['description'], 'inLanguage': 'pl-PL',
+         'isPartOf': {'@id': site_url + '#website'}, 'about': {'@id': site_url + '#firma'}}
+    ]}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+data_integrity = 'sha384-' + base64.b64encode(hashlib.sha384(structured_data.encode('utf-8')).digest()).decode('ascii')
 gallery = [
     (26, 'rekreacja', 'Rekreacja', 'Kolorowa przestrzeń rekreacyjna'),
     (8, 'nawierzchnie', 'Nawierzchnie', 'Nawierzchnia z kostki brukowej'),
@@ -38,6 +61,9 @@ for number, category, label, caption in gallery:
 template = (ROOT / 'site.html').read_text(encoding='utf-8')
 assert template.count('{{GALLERY}}') == 1
 html = template.replace('{{GALLERY}}', '\n'.join(cards))
+for placeholder, value in [('SEO_TITLE', seo['title']), ('SEO_DESCRIPTION', seo['description']), ('SITE_URL', site_url)]:
+    html = html.replace('{{' + placeholder + '}}', escape(value, quote=True))
+html = html.replace('{{STRUCTURED_DATA}}', structured_data)
 whatsapp_message = 'Dzień dobry, chciałbym zapytać o ofertę TEAM SOUTH.\n\nZakres prac: \nMiejscowość: \nPlanowany termin: '
 whatsapp_url = 'https://wa.me/48797559814?text=' + quote(whatsapp_message, safe='')
 html = html.replace('{{WHATSAPP_URL}}', escape(whatsapp_url, quote=True))
@@ -55,8 +81,9 @@ font_css.write_bytes(font_content)
 font_integrity = 'sha384-' + base64.b64encode(hashlib.sha384(font_content).digest()).decode('ascii')
 font_version = hashlib.sha256(font_content).hexdigest()[:12]
 html = html.replace('href="assets/fonts/fonts.css"', f'href="assets/fonts/fonts.css?v={font_version}" integrity="{font_integrity}" crossorigin="anonymous"')
-csp = f"default-src 'none'; script-src '{integrities['app.js']}' '{integrities['estimate.js']}'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.google.com https://maps.google.com; worker-src 'none'; upgrade-insecure-requests"
+csp = f"default-src 'none'; script-src '{data_integrity}' '{integrities['app.js']}' '{integrities['estimate.js']}'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src {site_origin}/robots.txt; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.google.com https://maps.google.com; worker-src 'none'; upgrade-insecure-requests"
 html = html.replace('{{CSP}}', csp)
 (ROOT / 'dist/index.html').write_text(html, encoding='utf-8')
+(ROOT / 'dist/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + xml_escape(site_url) + '</loc></url></urlset>\n', encoding='utf-8')
 (ROOT / 'dist/team-south.vcf').write_bytes(('BEGIN:VCARD\r\nVERSION:3.0\r\nFN:TEAM SOUTH\r\nN:TEAM SOUTH;;;;\r\nORG:TEAM SOUTH\r\nTEL;TYPE=WORK,VOICE:+48797559814\r\nEMAIL;TYPE=WORK:biuro@teamsouth.pl\r\nADR;TYPE=WORK:;;Niedźwiedź 145;Niedźwiedź;;34-735;Polska\r\nURL:https://teamsouth.pl/\r\nEND:VCARD\r\n').encode('utf-8'))
 print(f'Built static site with {len(gallery)} gallery photographs.')

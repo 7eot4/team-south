@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-import base64, hashlib, re, subprocess, xml.etree.ElementTree as ET
+import base64, hashlib, json, re, subprocess, xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -11,12 +11,27 @@ class Document(HTMLParser):
     def handle_starttag(self, tag, attrs): self.tags.append((tag,dict(attrs)))
 doc=Document();doc.feed((DIST/'index.html').read_text(encoding='utf-8'))
 policy=next(a['content'] for t,a in doc.tags if t=='meta' and a.get('http-equiv','').lower()=='content-security-policy')
-assert all(rule in policy for rule in ["default-src 'none'", "connect-src 'none'", "form-action 'none'", "object-src 'none'", "base-uri 'none'"])
+assert all(rule in policy for rule in ["default-src 'none'", "form-action 'none'", "object-src 'none'", "base-uri 'none'"])
+site_url=json.loads((ROOT/'seo.json').read_text(encoding='utf-8'))['url']
+assert policy.split('connect-src ',1)[1].split(';',1)[0] == 'https://' + urlsplit(site_url).netloc + '/robots.txt'
 assert 'unsafe-inline' not in policy and 'unsafe-eval' not in policy
 assert "media-src 'self'" in policy
 assert 'frame-ancestors' not in policy, 'frame-ancestors is not enforceable through meta'
 assert next(a['content'] for t,a in doc.tags if t=='meta' and a.get('name')=='referrer')=='no-referrer'
 script_integrities=[]
+executable_scripts=0
+inline_data=[]
+class ScriptData(HTMLParser):
+    def __init__(self): super().__init__(); self.active=False
+    def handle_starttag(self, tag, attrs):
+        if tag=='script': self.active=dict(attrs).get('type')=='application/ld+json'
+    def handle_data(self, data):
+        if self.active: inline_data.append(data)
+    def handle_endtag(self, tag):
+        if tag=='script': self.active=False
+data_doc=ScriptData();data_doc.feed((DIST/'index.html').read_text(encoding='utf-8'))
+assert len(inline_data)==1
+json.loads(inline_data[0])
 for tag,a in doc.tags:
     assert not any(name.lower().startswith('on') for name in a), ('Inline event handler',tag)
     assert 'style' not in a, ('Unexpected inline style',tag)
@@ -26,12 +41,18 @@ for tag,a in doc.tags:
         assert not value.lower().startswith(('javascript:','http:','data:')),value
     if a.get('target')=='_blank': assert {'noopener','noreferrer'}<=set(a.get('rel','').split()),a
     if tag=='script' or (tag=='link' and a.get('rel')=='stylesheet' and 'integrity' in a):
+        if tag=='script' and a.get('type')=='application/ld+json':
+            assert 'src' not in a
+            script_integrities.append('sha384-'+base64.b64encode(hashlib.sha384(inline_data[0].encode('utf-8')).digest()).decode())
+            continue
         reference=a.get('src') or a.get('href')
         content=(DIST/urlsplit(reference).path).read_bytes()
         expected='sha384-'+base64.b64encode(hashlib.sha384(content).digest()).decode()
         assert a.get('integrity')==expected,reference
-        if tag=='script': script_integrities.append(expected)
-assert len(script_integrities)==2
+        if tag=='script':
+            script_integrities.append(expected)
+            executable_scripts+=1
+assert executable_scripts==2 and len(script_integrities)==3
 assert policy.split('script-src ',1)[1].split(';',1)[0].split()==[f"'{integrity}'" for integrity in script_integrities]
 assert doc.tags.index(next((t,a) for t,a in doc.tags if t=='meta' and a.get('http-equiv','').lower()=='content-security-policy')) < next(i for i,(t,a) in enumerate(doc.tags) if t in ['script','link'])
 for path in DIST.rglob('*.svg'):

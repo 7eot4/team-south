@@ -11,7 +11,7 @@ class Page(HTMLParser):
         a = dict(attrs)
         if 'id' in a: self.ids.append(a['id'])
         if tag in ['script', 'img'] and a.get('src'): self.refs.append(a['src'])
-        if tag == 'link' and a.get('href'): self.refs.append(a['href'])
+        if tag == 'link' and a.get('href') and a.get('rel') != 'canonical': self.refs.append(a['href'])
         if 'srcset' in a: self.refs.extend(part.strip().split()[0] for part in a['srcset'].split(','))
         if tag == 'a':
             href = a.get('href', '')

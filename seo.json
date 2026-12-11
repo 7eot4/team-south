@@ -1,0 +1,19 @@
+{
+  "url": "https://7eot4.github.io/team-south/",
+  "title": "TEAM SOUTH — roboty ziemne i brukarstwo | Niedźwiedź",
+  "description": "Roboty ziemne, układanie kostki brukowej, drogi, chodniki i tereny zielone. TEAM SOUTH z Niedźwiedzia — zobacz realizacje i zapytaj o wycenę prac.",
+  "business": {
+    "name": "TEAM SOUTH",
+    "telephone": "+48797559814",
+    "email": "biuro@teamsouth.pl",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Niedźwiedź 145",
+      "addressLocality": "Niedźwiedź",
+      "postalCode": "34-735",
+      "addressCountry": "PL"
+    },
+    "sameAs": ["https://teamsouth.pl/"],
+    "services": ["Roboty ziemne", "Brukarstwo", "Drogi i chodniki", "Place zabaw", "Tereny zielone"]
+  }
+}
