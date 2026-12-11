@@ -1,5 +1,7 @@
 # Film z drona w pierwszej sekcji
 
+Zakres testu WebKit: potwierdzono start odtwarzania i pauzę z publicznej strony; długi test pełnego cyklu oraz sztuczne przewijanie zawieszały automatyzację Windows WebKit, więc nie stanowią zaliczonego sprawdzenia pętli w tym silniku. Zmianę cyklu pętli potwierdzono w Edge i Firefox. Fizyczny iPhone pozostaje niesprawdzony.
+
 Materiał pochodzi z filmu już używanego na stronie TEAM SOUTH:
 https://teamsouth.pl/_/mediaLibrary/4655816_Digger_Soil_Land_1280x720-lw4qpnv2.mp4
 
@@ -21,4 +23,4 @@ Polityka CSP dopuszcza multimedia wyłącznie z własnej domeny (`media-src 'sel
 
 Budżet materiału: duży film do 2 MB, mały do 800 kB, pierwszy kadr do 100 kB. W pomiarze pierwszego ekranu zwykłe zasoby pozostają mierzone oddzielnie od świadomie dodanego strumienia wideo; czas pojawienia się głównej treści i stabilność układu nadal podlegają dotychczasowym limitom. Odtwarzanie, pętla, zatrzymanie, tryby ograniczone i awaria pliku są sprawdzane w `tests/video_check.py`.
 
-Weryfikacja 11.12.2026: odtwarzanie i zapętlenie potwierdzone w Edge i Firefox. Testowy WebKit na Windows zgłasza MEDIA_ERR_SRC_NOT_SUPPORTED (kod 4); sprawdzono działające tło zastępcze. Nie jest to potwierdzenie odtwarzania na fizycznym iPhonie. Testy funkcjonalne, zabezpieczeń, ograniczenia ruchu i 57 układów trzech silników przeszły. W normalnym profilu telefonu mediana LCP wyniosła 284 ms, CLS 0,00035, transfer około 882 kB łącznie z filmem. Pełny rygorystyczny test wydajności nie przeszedł limitu pojedynczego zadania 300 ms przy czterokrotnym spowolnieniu CPU: 669 ms. Kontrolnie poprzednia publiczna wersja bez filmu również przekroczyła ten sam limit (1314 ms) w tym środowisku. Limit pozostaje niezmieniony; nie raportujemy pełnego testu wydajności jako zaliczonego.
+Weryfikacja 11.12.2026: odtwarzanie i zapętlenie potwierdzone w Edge i Firefox. Lokalny serwer testowy w WebKit na Windows zgłasza MEDIA_ERR_SRC_NOT_SUPPORTED (kod 4); sprawdzono działające tło zastępcze. Z publicznego hostingu obsługującego żądania zakresowe dodatkowo potwierdzono odtwarzanie i pauzę w WebKit. Nie jest to potwierdzenie odtwarzania na fizycznym iPhonie. Testy funkcjonalne, zabezpieczeń, ograniczenia ruchu i 57 układów trzech silników przeszły. W normalnym profilu telefonu mediana LCP wyniosła 284 ms, CLS 0,00035, transfer około 882 kB łącznie z filmem. Pełny rygorystyczny test wydajności nie przeszedł limitu pojedynczego zadania 300 ms przy czterokrotnym spowolnieniu CPU: 669 ms. Kontrolnie poprzednia publiczna wersja bez filmu również przekroczyła ten sam limit (1314 ms) w tym środowisku. Limit pozostaje niezmieniony; nie raportujemy pełnego testu wydajności jako zaliczonego.

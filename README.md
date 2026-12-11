@@ -32,4 +32,4 @@ Kontrola przeglądarkowa: `python tests/browser_check.py http://127.0.0.1:8178/`
 
 Kreator nie zapisuje i nie wysyła danych. Generuje treść, link do poczty, plik TXT lub zawartość schowka. Długi tekst ma alternatywę kopiowania/pobrania. Mapa Google ładuje się dopiero po kliknięciu. Brak analityki i zewnętrznych fontów. Nie zmienia oryginalnej domeny.
 
-Film z pierwotnej strony wype?nia t?o sekcji wej?ciowej: p?tla bez d?wi?ku, pauza, mniejszy plik na telefonie i nieruchomy kadr przy ograniczeniu ruchu lub b??dzie. Pochodzenie i parametry: `TLO-WIDEO.md`; test: `python tests/video_check.py`.
+Film z pierwotnej strony wypełnia tło sekcji wejściowej: pętla bez dźwięku, pauza, mniejszy plik na telefonie i nieruchomy kadr przy ograniczeniu ruchu lub błędzie. Pochodzenie i parametry: `TLO-WIDEO.md`; test: `python tests/video_check.py`.
