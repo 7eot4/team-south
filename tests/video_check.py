@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 
 base = sys.argv[1] if len(sys.argv) > 1 else 'https://127.0.0.1:8182/'
 root = Path(__file__).resolve().parents[1]
-for name, limit in [('hero-drone.mp4', 2000000), ('hero-drone-mobile.mp4', 800000), ('hero-drone-poster.webp', 100000)]:
+for name, limit in [('hero-drone-hq.mp4', 12000000), ('hero-drone-mobile-hq.mp4', 6000000), ('hero-drone-poster-hq.webp', 250000)]:
     assert (root/'dist/assets'/name).stat().st_size < limit, name
 local = urlsplit(base).hostname in ['127.0.0.1', 'localhost']
 with sync_playwright() as p:
