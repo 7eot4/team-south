@@ -24,6 +24,19 @@ Mapa strony zawiera tylko rzeczywistą stronę główną — bez kotwic sekcji, 
 
 Lighthouse 13.8.0: audyt publicznej wersji przed zmianami wykazał SEO 58/100 (`noindex` i zablokowany przez CSP odczyt robots). W lokalnym audycie po poprawkach dostępność i dobre praktyki osiągnęły po 100/100. Wynik SEO na lokalnym hoście wynosi 92/100, ponieważ dokładny wyjątek CSP obejmuje produkcyjny adres robots, a nie dowolny serwer testowy. Raport końcowy musi dotyczyć publicznego adresu.
 
+Końcowy audyt publicznego `https://7eot4.github.io/team-south/`, Lighthouse 13.8.0, 11.12.2026, po wdrożeniu zmian `6a601c2`:
+
+| Kategoria | Telefon | Komputer |
+| --- | ---: | ---: |
+| SEO | 100/100 | 100/100 |
+| Dostępność | 100/100 | 100/100 |
+| Dobre praktyki | 100/100 | 100/100 |
+| Wydajność | 98/100 | 100/100 |
+| LCP (główna treść widoczna) | 2,4 s | 0,4 s |
+| CLS (przesunięcia układu) | 0 | 0 |
+
+Pomiary wykonano kolejno, w domyślnym symulowanym profilu mobilnym oraz z `--preset=desktop`, w Chrome, bez równoległych testów przeglądarkowych. Pełne wyniki: `.local/seo/live-mobile.report.html`, `.local/seo/live-mobile.report.json`, `.local/seo/live-desktop.report.html`, `.local/seo/live-desktop.report.json`. Nie pomijano żadnego audytu kategorii SEO; canonical został zaliczony, a brak pliku robots (404 w katalogu głównym hosta) jest prawidłowo traktowany jako brak ograniczeń. Ręczna kontrola danych uporządkowanych w oficjalnym Rich Results Test nie została wykonana: sprawdzono poprawność JSON, wymagane dane firmy, widoczność danych kontaktowych i powiązania obiektów lokalnym testem. Wynik Lighthouse nie zastępuje tej oddzielnej kontroli Google.
+
 Powtarzalne kontrole:
 
 ```powershell
