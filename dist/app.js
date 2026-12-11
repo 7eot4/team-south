@@ -268,14 +268,28 @@ socialDialog.addEventListener('close', () => {
   if (socialTrigger) (socialTrigger.getClientRects().length ? socialTrigger : menu).focus();
 });
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    const section = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!section) return;
-    $$('#navigation a').forEach(link => { if (link.hash === '#' + section.target.id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
-  }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
-  $$('main>section[id]').forEach(section => observer.observe(section));
+const sectionLinks = $$('#navigation > a[href^="#"]');
+const navigationSections = sectionLinks.map(link => $(link.hash));
+let navigationFrame = 0;
+function updateNavigationLocation() {
+  navigationFrame = 0;
+  const marker = $('.site-header').getBoundingClientRect().bottom + 32;
+  let current = -1;
+  navigationSections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= marker) current = index;
+  });
+  sectionLinks.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 }
+function scheduleNavigationLocation() {
+  if (!navigationFrame) navigationFrame = requestAnimationFrame(updateNavigationLocation);
+}
+window.addEventListener('scroll', scheduleNavigationLocation, { passive: true });
+window.addEventListener('resize', scheduleNavigationLocation, { passive: true });
+window.addEventListener('load', scheduleNavigationLocation, { once: true });
+scheduleNavigationLocation();
 // Reveal script-dependent controls only after the application has initialized.
 document.documentElement.classList.remove('no-js');
 
