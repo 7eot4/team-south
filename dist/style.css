@@ -143,5 +143,19 @@ body:has(.estimate-controls:focus-within) .mobile-contact{display:none}
 .faq-intro>.text-link{display:inline-flex;align-items:center;min-height:36px;font-size:11px}
 @media(max-width:620px){.faq-intro{margin-bottom:28px}.faq-essentials{gap:12px;margin-bottom:20px}}
 #estimate-reset{min-height:44px}
+.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 17px;border:1px solid #231f20;background:#231f20;color:#fff;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:0;text-decoration:none;white-space:nowrap;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.contact-button .contact-icon{width:18px;height:18px;flex-shrink:0;filter:invert(1)}
+.contact-button:hover{background:#454142;border-color:#454142;box-shadow:0 3px 12px #0002}
+.contact-button:active{box-shadow:none}
+.header-utility .contact-button{display:inline-flex;min-height:30px;padding:3px 10px;background:#fff;border-color:#ccc;color:#231f20;font-size:11px;letter-spacing:0}
+.header-utility .contact-icon{width:14px;height:14px;filter:none}
+.header-utility .contact-button:hover{background:#f1f1f1;border-color:#777}
+.hero .contact-button{font-size:12px;background:#0004;border-color:#ffffffa0;color:#fff;padding:14px 20px}
+.hero .contact-button:hover{background:#ffffff20;border-color:#fff}
+.contact-info>.contact-button{display:inline-flex;font-size:13px;letter-spacing:0;margin:0 8px 10px 0}
+.contact-info>.whatsapp-contact{margin:0}
+.mobile-contact>.contact-button{border:0;min-height:54px;font-size:11px;margin:0}
+@media(max-width:800px){.header-utility .header-email{display:none}.header-utility .header-phone{min-height:42px;padding:9px 12px;font-size:12px}.hero .contact-button{padding:14px 17px}}
+@media(prefers-reduced-motion:reduce){.contact-button{transition:none}}
 @media(max-width:800px){.hero{min-height:calc(100svh - 81px);padding-top:64px;padding-bottom:144px}.hero-video-toggle{bottom:calc(80px + env(safe-area-inset-bottom,0px))}.hero-media video{object-position:75% center}.hero-content{max-width:100%}.hero-content>p:not(.location-label){font-size:14px}.hero::before{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.57))}}
 @media(max-width:360px){.hero .button{padding:12px 16px}.hero .actions{gap:16px}.hero .hero-phone{font-size:13px}}
