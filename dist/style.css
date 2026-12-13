@@ -131,6 +131,17 @@ body:has(.estimate-controls:focus-within) .mobile-contact{display:none}
 .hero-video-toggle{position:absolute;right:var(--gutter);bottom:24px;min-height:40px;padding:9px 14px;border:1px solid #ffffff80;background:#0009;color:#fff;font-size:11px;z-index:2;transition:background .2s ease}
 .hero-video-toggle:hover{background:#000c}.hero-video-unavailable .hero-media{visibility:hidden}.no-js .hero-video-toggle{display:none}
 .footer-links a,.footer-links button{display:inline-flex;align-items:center;min-height:32px}
+.faq-intro{min-width:0;align-self:start}
+.faq-intro>.small-label{color:#666;font-size:9px;letter-spacing:1.5px;margin-bottom:12px}
+.faq-intro .faq-lead{font-size:12px;line-height:1.85;color:#555;margin-bottom:24px}
+.faq-essentials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0 0 25px}
+.faq-essentials li{border-top:1px solid #ddd;padding-top:12px;min-width:0}
+.faq-essentials span{display:block;font-size:9px;color:#666;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.faq-essentials strong{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+.faq-essentials p{font-size:10px;line-height:1.65;color:#666;margin:0}
+.faq-intro .faq-invitation{font-size:11px;color:#666;margin-bottom:2px}
+.faq-intro>.text-link{display:inline-flex;align-items:center;min-height:36px;font-size:11px}
+@media(max-width:620px){.faq-intro{margin-bottom:28px}.faq-essentials{gap:12px;margin-bottom:20px}}
 #estimate-reset{min-height:44px}
 @media(max-width:800px){.hero{min-height:calc(100svh - 81px);padding-top:64px;padding-bottom:144px}.hero-video-toggle{bottom:calc(80px + env(safe-area-inset-bottom,0px))}.hero-media video{object-position:75% center}.hero-content{max-width:100%}.hero-content>p:not(.location-label){font-size:14px}.hero::before{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.57))}}
 @media(max-width:360px){.hero .button{padding:12px 16px}.hero .actions{gap:16px}.hero .hero-phone{font-size:13px}}

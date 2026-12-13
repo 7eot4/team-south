@@ -348,6 +348,6 @@ if (!motionPreference.matches) {
         enterMotion(entry.target, delay, 18);
       });
     }, { rootMargin: '0px 0px -24px 0px', threshold: .06 });
-    $$('.section-heading, .service-tabs, .service-view, .gallery-card, .reference-card, .equipment-image, .equipment-copy, .contact-info, .planner, .estimate-controls, .estimate-result, .faq > h2, .faq-list, .footer-main').forEach(element => revealObserver.observe(element));
+    $$('.section-heading, .service-tabs, .service-view, .gallery-card, .reference-card, .equipment-image, .equipment-copy, .contact-info, .planner, .estimate-controls, .estimate-result, .faq-intro, .faq-list, .footer-main').forEach(element => revealObserver.observe(element));
   }
 }
