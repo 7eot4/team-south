@@ -2,6 +2,7 @@
 // The calculator stays unavailable if the core application failed integrity checks.
 function initializeEstimate() {
 if (document.documentElement.classList.contains('no-js')) return;
+const plNumber = number => new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 6 }).format(number);
 // Reference prices, not TEAM SOUTH's price list. Keep rates and scope in this one catalogue.
 // Sources and assumptions: KALKULATOR-WYCENY.md, checked 2026-10-30.
 const estimateCatalogue = {

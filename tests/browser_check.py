@@ -104,28 +104,12 @@ with sync_playwright() as p:
     page.locator('#form-reset').click()
     expect(page.locator('#inquiry-service')).to_have_value('')
     expect(page.locator('#long-message-note')).to_be_hidden()
-    page.locator('.measure-tool summary').click()
-    page.locator('#measure-length').fill('10')
-    page.locator('#measure-width').fill('5')
-    page.locator('#measure-depth').fill('0.3')
-    expect(page.locator('#measure-result')).to_contain_text('50 m²')
-    expect(page.locator('#measure-result')).to_contain_text('15 m³')
-    page.locator('#use-measure').click()
-    expect(page.locator('[data-step="0"]')).to_be_visible()
-    expect(page.locator('#scope')).to_have_value('Powierzchnia: 50 m²; objętość geometryczna: 15 m³')
-    page.locator('#measure-width').fill('-5')
-    expect(page.locator('#use-measure')).to_be_disabled()
-    page.locator('#measure-length').fill('0.01')
-    page.locator('#measure-width').fill('0.01')
-    page.locator('#measure-depth').fill('0.01')
-    expect(page.locator('#measure-result')).to_contain_text('0,000001 m³')
-    page.locator('#form-reset').click()
-    page.locator('.measure-tool summary').click()
-    print('PASS enquiry: required fields, whitespace, safe text, exact mailto body, clipboard, TXT, long-message fallback, reset and measurement')
+    print('PASS enquiry: validation, exact messages, clipboard, TXT, long-message fallback and reset')
 
     page.locator('.faq-list summary').first.click()
     expect(page.locator('.faq-list details').first).to_have_attribute('open', '')
     page.locator('.faq-list summary').first.click()
+    page.locator('.contact-options > summary').click()
     page.locator('.copy').click()
     expect(page.locator('.copy-status')).to_have_text('Skopiowano.')
     assert page.evaluate('navigator.clipboard.readText()') == 'biuro@teamsouth.pl'
@@ -138,7 +122,7 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     expect(page.locator('#privacy-dialog')).to_be_hidden()
     for network in ['Facebook', 'Instagram', 'LinkedIn']:
-        for group in ['.header-socials', '.footer-socials']:
+        for group in ['.header-socials']:
             icon = page.locator(f'{group} [data-social="{network}"]')
             assert icon.evaluate('(button)=>button.tagName') == 'BUTTON'
             icon.click()
@@ -207,6 +191,7 @@ with sync_playwright() as p:
     print('PASS six viewport widths, mobile navigation, image loads and reduced motion')
 
     page.route('https://www.google.com/maps**', lambda route: route.fulfill(status=200, content_type='text/html', body='<html><body>Mapa — odpowiedź testowa</body></html>'))
+    page.locator('.map-card > summary').click()
     page.locator('#load-map').click()
     expect(page.locator('#map-container iframe')).to_have_attribute('title', 'Mapa lokalizacji TEAM SOUTH — Niedźwiedź 145')
     expect(page.locator('#load-map')).to_have_count(0)

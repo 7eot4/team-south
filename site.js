@@ -36,11 +36,11 @@ matchMedia('(min-width: 801px)').addEventListener('change', closeMenu);
 window.addEventListener('scroll', () => document.documentElement.classList.add('has-scrolled'), { passive: true, once: true });
 
 const services = {
-  ziemne: { kicker: 'ROBOTY ZIEMNE', title: 'Wykopy i niwelacja terenu', description: 'Zanim pojawi się kostka, trawnik czy chodnik, trzeba przygotować grunt. Wykonujemy wykopy i niwelację — na działkach i przy większych inwestycjach', items: ['Wykopy i przygotowanie gruntu', 'Wyrównanie i niwelacja terenu', 'Prace z użyciem koparek i minikoparek'], tip: 'Przygotuj lokalizację, orientacyjne wymiary oraz informacje o dojeździe do działki.', image: '07', alt: 'Minikoparka podczas prac terenowych' },
-  bruk: { kicker: 'BRUKARSTWO', title: 'Podjazdy, chodniki i nawierzchnie', description: 'Podjazd, który prowadzi pod dom. Ścieżka przez ogród. Plac przy hali. Układamy kostkę i płyty tam, gdzie potrzebna jest nawierzchnia do codziennego użytku', items: ['Podjazdy i ciągi piesze', 'Kostka brukowa i płyty betonowe', 'Nawierzchnie przy obiektach przemysłowych'], tip: 'Podaj przybliżoną powierzchnię, rodzaj istniejącego podłoża i planowane przeznaczenie nawierzchni.', image: '08', alt: 'Gotowa nawierzchnia z kostki brukowej' },
-  drogi: { kicker: 'INFRASTRUKTURA DROGOWA', title: 'Drogi i ciągi komunikacyjne', description: 'Chodnik do szkoły, ścieżka rowerowa, droga dojazdowa. Budujemy ciągi komunikacyjne, które łączą miejsca i służą ludziom każdego dnia', items: ['Budowa chodników', 'Ścieżki rowerowe', 'Nawierzchnie dróg i ciągów komunikacyjnych'], tip: 'Przygotuj lokalizację, długość i szerokość odcinka oraz informację o dostępnej dokumentacji.', image: '01', alt: 'Chodnik wzdłuż drogi — galeria firmy' },
-  rekreacja: { kicker: 'REKREACJA', title: 'Place zabaw i tereny rekreacyjne', description: 'Miejsce na zabawę, ruch i chwilę na zewnątrz. Budujemy place zabaw i zagospodarowujemy otoczenie obiektów sportowych — razem z nawierzchniami', items: ['Place zabaw', 'Otoczenie obiektów sportowych', 'Nawierzchnie i przestrzenie rekreacyjne'], tip: 'Opisz przeznaczenie terenu, jego powierzchnię i zakres projektu. Przekaż dokumentację, jeśli jest dostępna.', image: '26', alt: 'Kolorowa przestrzeń rekreacyjna — galeria firmy' },
-  zielen: { kicker: 'TERENY ZIELONE', title: 'Parki, ogrody i otoczenie budynków', description: 'Po budowie przychodzi czas na otoczenie. Przygotowujemy teren i urządzamy zieleń przy domach, firmach i w przestrzeni publicznej', items: ['Zagospodarowanie terenów zielonych', 'Przestrzenie parkowe', 'Otoczenie inwestycji prywatnych i publicznych'], tip: 'Przygotuj zdjęcia, orientacyjną powierzchnię i opis planowanych zmian. Zaznacz, które elementy mają pozostać.', image: '09', alt: 'Zagospodarowany ogród z zielenią i ścieżkami' }
+  ziemne: { kicker: 'ROBOTY ZIEMNE', title: 'Wykopy i niwelacja terenu', description: 'Przygotowujemy grunt pod budowę, nawierzchnie i zieleń', items: ['Wykopy i przygotowanie gruntu', 'Wyrównanie i niwelacja terenu', 'Prace z użyciem koparek i minikoparek'], image: '07', alt: 'Minikoparka podczas prac terenowych' },
+  bruk: { kicker: 'BRUKARSTWO', title: 'Podjazdy, chodniki i nawierzchnie', description: 'Układamy kostkę i płyty przy domach, firmach i obiektach publicznych', items: ['Podjazdy i ciągi piesze', 'Kostka brukowa i płyty betonowe', 'Nawierzchnie przy obiektach przemysłowych'], image: '08', alt: 'Gotowa nawierzchnia z kostki brukowej' },
+  drogi: { kicker: 'INFRASTRUKTURA DROGOWA', title: 'Drogi i ciągi komunikacyjne', description: 'Budujemy drogi dojazdowe, chodniki i ścieżki rowerowe', items: ['Budowa chodników', 'Ścieżki rowerowe', 'Nawierzchnie dróg i ciągów komunikacyjnych'], image: '01', alt: 'Chodnik wzdłuż drogi — galeria firmy' },
+  rekreacja: { kicker: 'REKREACJA', title: 'Place zabaw i tereny rekreacyjne', description: 'Budujemy place zabaw i zagospodarowujemy otoczenie obiektów sportowych', items: ['Place zabaw', 'Otoczenie obiektów sportowych', 'Nawierzchnie i przestrzenie rekreacyjne'], image: '26', alt: 'Kolorowa przestrzeń rekreacyjna — galeria firmy' },
+  zielen: { kicker: 'TERENY ZIELONE', title: 'Parki, ogrody i otoczenie budynków', description: 'Przygotowujemy teren i urządzamy zieleń przy budynkach oraz w przestrzeni publicznej', items: ['Zagospodarowanie terenów zielonych', 'Przestrzenie parkowe', 'Otoczenie inwestycji prywatnych i publicznych'], image: '09', alt: 'Zagospodarowany ogród z zielenią i ścieżkami' }
 };
 $$('[data-service]').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.service, service = services[key];
@@ -48,7 +48,6 @@ $$('[data-service]').forEach(button => button.addEventListener('click', () => {
   $('#service-kicker').textContent = service.kicker;
   $('#service-title').textContent = service.title;
   $('#service-description').textContent = service.description;
-  $('#service-tip').textContent = service.tip;
   $('#service-list').replaceChildren(...service.items.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
   $('#service-image').srcset = `assets/work-${service.image}-600.webp 600w, assets/work-${service.image}-1400.webp 1400w`;
   $('#service-image').src = `assets/work-${service.image}-1400.webp`;
@@ -212,26 +211,6 @@ $('#download-inquiry').addEventListener('click', () => {
   $('#form-status').textContent = 'Przygotowano plik zapytania do pobrania. Nic nie zostało wysłane.';
 });
 setStep(0, false);
-
-let measureText = '';
-const plNumber = number => new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 6 }).format(number);
-function calculateMeasure() {
-  const length = $('#measure-length'), width = $('#measure-width'), depth = $('#measure-depth');
-  const valid = [length, width].every(input => input.value !== '' && input.validity.valid && input.valueAsNumber > 0) && (!depth.value || (depth.validity.valid && depth.valueAsNumber > 0));
-  $('#use-measure').disabled = !valid; measureText = '';
-  if (!valid) { $('#measure-result').textContent = 'Podaj poprawne dodatnie wymiary w metrach.'; return; }
-  const area = length.valueAsNumber * width.valueAsNumber;
-  const volume = depth.value ? area * depth.valueAsNumber : null;
-  measureText = `Powierzchnia: ${plNumber(area)} m²` + (volume !== null ? `; objętość geometryczna: ${plNumber(volume)} m³` : '');
-  $('#measure-result').textContent = measureText;
-}
-$$('.measure-inputs input').forEach(input => input.addEventListener('input', calculateMeasure));
-$('#use-measure').addEventListener('click', () => {
-  if (!measureText) return;
-  $('#scope').value = measureText;
-  if ($('#inquiry-service').value) { setStep(1); $('#scope').focus(); }
-  else { setStep(0); $('#form-status').textContent = 'Obmiar dodany. Wybierz jeszcze zakres prac.'; $('#inquiry-service').focus(); }
-});
 
 $('.copy').addEventListener('click', () => copyText('biuro@teamsouth.pl', $('.copy-status'), 'Adres do ręcznego skopiowania: biuro@teamsouth.pl'));
 $('#share-site').addEventListener('click', async () => {

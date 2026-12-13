@@ -1,5 +1,19 @@
 # TEAM SOUTH — audyt obecności w sieci i rozbudowa podglądu
 
+## Uproszczenie strony — 13.12.2026
+
+Cel: krótsza droga od oferty i realizacji do kontaktu, bez powielania tych samych instrukcji i narzędzi. Zachowano zatwierdzony wygląd, film w tle, wszystkie pięć usług, galerię, kalkulator z wymiarami, formularz, interaktywne przyciski kontaktu i przygotowanie wiadomości WhatsApp.
+
+- Skrócono wprowadzenia, opisy usług, opis firmy, odpowiedzi na pytania i instrukcje formularza. Tekst szablonu w obrębie `body`, bez skryptów, stylów oraz fallbacków `noscript`: 1336 → 1009 słów, mniej o 327 (24,5%). Metryka obejmuje też zamknięte sekcje i okna; nie oznacza odsetka treści aktualnie widocznej na ekranie.
+- Usunięto drugi obmiar z kontaktu; powierzchnię i objętość nadal liczy główny kalkulator. Usunięto odpowiadający mu kod, style i nieaktualny test. Scenariusze wymiarowania głównego kalkulatora pozostają w `tests/estimate_check.py`.
+- Wskazówki do pierwszej rozmowy skupiono w sekcji pytań; usunięto ich powtórzenia przy usługach oraz pytanie powtarzające instrukcję wysyłania formularza. Zachowano ostatnio dodane karty Miejsce / Zakres / Skala.
+- Mapa i dodatkowe narzędzia kontaktu są rozwijane na żądanie. Telefon, e-mail i WhatsApp pozostają bezpośrednio widoczne. Mapa nie łączy się z Google po samym rozwinięciu — wymaga kliknięcia osobnego przycisku.
+- Niepodłączone profile Facebook, Instagram i LinkedIn pozostawiono raz, w nagłówku, zgodnie z wcześniejszym zleceniem. Stopka zawiera działający WhatsApp zamiast powtórzonego kompletu przycisków otwierających komunikat.
+- Przy realizacjach zachowano dwa opisy z odnośnikami do publikacji i datami. Usunięto zagnieżdżoną, powieloną listę z pierwotnej strony. Status prac w Łososinie jest wyraźnie odniesiony do publikacji z 23.10.2026, bez deklaracji aktualnego zakończenia.
+- Zachowano informacje o cenach referencyjnych, kwotach netto, wyłączeniach i samodzielnym wysłaniu wiadomości. Uproszczenie nie zmienia stawek kalkulatora, zasad przetwarzania danych ani deklarowanego obszaru dojazdu.
+
+Poniżej pozostaje archiwalny audyt źródeł z 29.10.2026.
+
 Data przeglądu: 29.10.2026. Podgląd: https://7eot4.github.io/team-south/. Oryginalna domena pozostaje bez zmian.
 
 ## Ustalenia i źródła
